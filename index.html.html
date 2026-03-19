@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You 💖</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  color: white;
+}
+
+#lockScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ff6f91, #ff9671);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#lockScreen input {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 16px;
+}
+
+#lockScreen button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.container {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.slide {
+  display: none;
+  max-width: 90%;
+  width: 360px;
+  margin: auto;
+}
+
+.slide.active {
+  display: block;
+}
+
+img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  transition: transform 2s ease;
+}
+
+.zoom {
+  transform: scale(1.15);
+}
+
+.text {
+  margin-top: 15px;
+  font-size: 18px;
+  opacity: 0;
+  transition: 1s;
+}
+
+.text.show {
+  opacity: 1;
+}
+
+button {
+  padding: 12px 20px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff4d6d;
+  cursor: pointer;
+}
+
+.heart {
+  position: absolute;
+  bottom: 0;
+  font-size: 20px;
+  animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div id="lockScreen">
+  <h2>🔐 Enter Secret Code</h2>
+  <p>Hint: her name 💖</p>
+  <input type="password" id="code">
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- MAIN -->
+<div class="container" id="main">
+
+  <!-- SLIDE 1 -->
+  <div class="slide active" id="s2">
+    <img id="img" src="C:\Users\Deepika  Gowda\Desktop\last\Screenshot 2026-03-19 171930.png">
+    <div class="text" id="t1">You thought this was just a dog? 😌</div>
+    <button onclick="reveal()">nayi mundhe ogu 💖</button>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide" id="s3">
+    <img id="img2" src="C:\Users\Deepika  Gowda\Desktop\last\2010.jpeg">
+    <div class="text" id="t2">
+      Happy birthday Sparsha 💖 have an amazing year ahead,
+      hope all your dreams come true 💫
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide" id="s4">
+    <h2>Happy Birthday 🎂</h2>
+    <p>You are 17 but still short 😌💖</p>
+  </div>
+
+</div>
+
+<!-- HEARTS -->
+<div id="hearts"></div>
+
+<script>
+let heartInterval;
+
+function unlock() {
+  const code = document.getElementById("code").value;
+
+  if (code.toLowerCase() === "sparsha") {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("main").style.display = "flex";
+    showSlide(2);
+  } else {
+    alert("Wrong code 💔");
+  }
+}
+
+function showSlide(n) {
+  document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+  document.getElementById("s" + n).classList.add("active");
+}
+
+function reveal() {
+  document.getElementById("img").classList.add("zoom");
+  document.getElementById("t1").classList.add("show");
+
+  startHearts();
+
+  setTimeout(() => {
+    showSlide(3);
+    setTimeout(() => {
+      document.getElementById("t2").classList.add("show");
+    }, 800);
+
+    setTimeout(() => {
+      showSlide(4);
+    }, 3000);
+
+  }, 2000);
+}
+
+function createHeart() {
+  const h = document.createElement("div");
+  h.classList.add("heart");
+  h.innerText = "💖";
+  h.style.left = Math.random() * 100 + "vw";
+  document.getElementById("hearts").appendChild(h);
+
+  setTimeout(() => h.remove(), 5000);
+}
+
+function startHearts() {
+  if (heartInterval) return;
+  heartInterval = setInterval(createHeart, 300);
+}
+</script>
+
+</body>
+</html>
